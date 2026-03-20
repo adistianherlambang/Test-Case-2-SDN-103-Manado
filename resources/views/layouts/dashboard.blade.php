@@ -10,9 +10,12 @@
 </head>
 <body class="bg-gray-100 font-sans antialiased">
 
+    <!-- Mobile Overlay -->
+    <div id="mobile-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-20 hidden lg:hidden" onclick="toggleSidebar()"></div>
+
     <!-- Sidebar -->
-    <div class="flex h-screen overflow-hidden">
-        <aside id="sidebar" class="w-64 bg-blue-900 text-white flex flex-col flex-shrink-0 transition-all duration-300">
+    <div class="flex h-screen overflow-hidden relative">
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-30 w-64 bg-blue-900 text-white flex flex-col transition-transform duration-300 transform -translate-x-full lg:relative lg:translate-x-0">
             <div class="flex items-center justify-center h-20 border-b border-blue-800 px-4">
                 <div class="text-center">
                     <div class="text-lg font-bold leading-tight">SDN 103 Manado</div>
@@ -89,11 +92,16 @@
         <!-- Main Content -->
         <div class="flex-1 flex flex-col overflow-hidden">
             <!-- Topbar -->
-            <header class="bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between">
-                <h1 class="text-xl font-semibold text-gray-800">@yield('header', 'Dashboard')</h1>
-                <div class="flex items-center gap-4 text-sm text-gray-500">
+            <header class="bg-white border-b border-gray-200 px-4 md:px-6 py-4 flex flex-col md:flex-row md:items-center justify-between gap-3 z-10">
+                <div class="flex items-center gap-3 md:gap-4">
+                    <button onclick="toggleSidebar()" class="text-gray-500 hover:text-gray-700 focus:outline-none lg:hidden mt-1">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                    </button>
+                    <h1 class="text-xl font-semibold text-gray-800">@yield('header', 'Dashboard')</h1>
+                </div>
+                <div class="flex items-center gap-4 text-sm text-gray-500 pl-9 md:pl-0">
                     <a href="/" target="_blank" class="hover:text-blue-600">← Halaman Publik</a>
-                    <span>{{ now()->format('d M Y') }}</span>
+                    <span class="hidden sm:inline">{{ now()->format('d M Y') }}</span>
                 </div>
             </header>
 
@@ -121,5 +129,13 @@
     </div>
 
     @stack('scripts')
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('mobile-overlay');
+            sidebar.classList.toggle('-translate-x-full');
+            overlay.classList.toggle('hidden');
+        }
+    </script>
 </body>
 </html>

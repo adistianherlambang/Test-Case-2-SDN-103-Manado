@@ -11,6 +11,7 @@ const links = [
 
 export default function Navbar() {
     const location = useLocation();
+    const [isOpen, setIsOpen] = useState(false);
 
     return (
         <nav className="navbar">
@@ -25,18 +26,24 @@ export default function Navbar() {
                     </div>
                 </Link>
             </div>
-            <div className="navbar-links">
-                {links.map(l => (
-                    <Link
-                        key={l.to}
-                        to={l.to}
-                        className={`nav-link${location.pathname === l.to ? ' active' : ''}`}
-                    >
-                        {l.label}
-                    </Link>
-                ))}
+            <div className={`navbar-menu ${isOpen ? 'active' : ''}`}>
+                <div className="navbar-links">
+                    {links.map(l => (
+                        <Link
+                            key={l.to}
+                            to={l.to}
+                            onClick={() => setIsOpen(false)}
+                            className={`nav-link${location.pathname === l.to ? ' active' : ''}`}
+                        >
+                            {l.label}
+                        </Link>
+                    ))}
+                </div>
+                <a href="/dashboard" className="nav-btn">Masuk Dashboard</a>
             </div>
-            <a href="/dashboard" className="nav-btn">Masuk Dashboard</a>
+            <button className="navbar-toggle" onClick={() => setIsOpen(!isOpen)} aria-label="Toggle menu">
+                {isOpen ? '✕' : '☰'}
+            </button>
         </nav>
     );
 }

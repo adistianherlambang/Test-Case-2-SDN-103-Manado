@@ -18,6 +18,10 @@ export default defineConfig({
     optimizeDeps: {
         include: ['react', 'react-dom', 'react-router-dom', 'react-helmet-async', 'axios'],
     },
+    server: {
+        host: '127.0.0.1',
+        port: 5173,
+    },
 });
 
 

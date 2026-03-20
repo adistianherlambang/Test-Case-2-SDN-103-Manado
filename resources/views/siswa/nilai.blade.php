@@ -5,7 +5,7 @@
 @section('content')
 <div class="space-y-4">
     @forelse($nilais as $mapelNama => $nilaiGroup)
-    <div class="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
+    <div class="bg-white rounded-xl border border-gray-100 shadow-sm overflow-x-auto">
         <div class="px-5 py-3 bg-blue-50 border-b border-blue-100">
             <h3 class="font-semibold text-blue-800">{{ $mapelNama }}</h3>
         </div>

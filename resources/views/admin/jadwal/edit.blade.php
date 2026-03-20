@@ -40,7 +40,7 @@
                         @endforeach
                     </select>
                 </div>
-                <div class="grid grid-cols-2 gap-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-1">Jam Mulai</label>
                         <input type="time" name="jam_mulai" value="{{ old('jam_mulai', substr($jadwal->jam_mulai,0,5)) }}" required

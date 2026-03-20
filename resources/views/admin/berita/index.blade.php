@@ -4,16 +4,16 @@
 
 @section('content')
 <div class="space-y-4">
-    <div class="flex justify-between items-center">
-        <form method="GET" class="flex gap-2">
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+        <form method="GET" class="flex flex-col sm:flex-row gap-2 w-full md:w-auto">
             <input type="text" name="q" value="{{ request('q') }}" placeholder="Cari judul berita..."
-                class="border border-gray-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 w-64">
-            <button type="submit" class="px-4 py-2 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700 transition">Cari</button>
+                class="border border-gray-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 w-full sm:w-64">
+            <button type="submit" class="px-4 py-2 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700 transition w-full sm:w-auto">Cari</button>
         </form>
-        <a href="{{ route('admin.berita.create') }}" class="px-4 py-2 bg-green-600 text-white text-sm rounded-lg hover:bg-green-700 transition">+ Tulis Berita</a>
+        <a href="{{ route('admin.berita.create') }}" class="px-4 py-2 bg-green-600 text-white text-sm rounded-lg hover:bg-green-700 transition w-full md:w-auto text-center">+ Tulis Berita</a>
     </div>
 
-    <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+    <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-x-auto">
         <table class="w-full text-sm">
             <thead class="bg-gray-50 border-b border-gray-100">
                 <tr>
@@ -25,7 +25,7 @@
                 </tr>
             </thead>
             <tbody class="divide-y divide-gray-50">
-                @forelse($beritas as $b)
+                @forelse ($beritas as $b)
                 <tr class="hover:bg-gray-50 transition">
                     <td class="px-4 py-3 font-medium text-gray-800 line-clamp-2" title="{{ $b->judul }}">{{ $b->judul }}</td>
                     <td class="px-4 py-3 text-gray-500">{{ $b->author->name ?? '-' }}</td>

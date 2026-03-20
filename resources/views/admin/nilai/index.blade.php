@@ -4,26 +4,26 @@
 
 @section('content')
 <div class="space-y-4">
-    <div class="flex justify-between items-center">
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <form method="GET" class="flex gap-2 flex-wrap">
-            <select name="mapel_id" class="border border-gray-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500">
+            <select name="mapel_id" class="border border-gray-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 w-full sm:w-64">
                 <option value="">-- Semua Mapel --</option>
                 @foreach($mapels as $m)
                     <option value="{{ $m->id }}" @selected(request('mapel_id') == $m->id)>{{ $m->nama }}</option>
                 @endforeach
             </select>
-            <select name="siswa_id" class="border border-gray-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500">
+            <select name="siswa_id" class="border border-gray-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 w-full sm:w-64">
                 <option value="">-- Semua Siswa --</option>
                 @foreach($siswas as $s)
                     <option value="{{ $s->id }}" @selected(request('siswa_id') == $s->id)>{{ $s->user->name ?? '-' }}</option>
                 @endforeach
             </select>
-            <button type="submit" class="px-4 py-2 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700 transition">Filter</button>
+            <button type="submit" class="px-4 py-2 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700 transition w-full sm:w-auto"">Filter</button>
         </form>
-        <a href="{{ route('admin.nilai.create') }}" class="px-4 py-2 bg-green-600 text-white text-sm rounded-lg hover:bg-green-700 transition">+ Tambah Nilai</a>
+        <a href="{{ route('admin.nilai.create') }}" class="px-4 py-2 bg-green-600 text-white text-sm rounded-lg hover:bg-green-700 transition w-full md:w-auto text-center"">+ Tambah Nilai</a>
     </div>
 
-    <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+    <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-x-auto">
         <table class="w-full text-sm">
             <thead class="bg-gray-50 border-b border-gray-100">
                 <tr>

@@ -46,7 +46,7 @@
     </div>
 
     {{-- Daftar Materi --}}
-    <div class="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
+    <div class="bg-white rounded-xl border border-gray-100 shadow-sm overflow-x-auto">
         <div class="px-5 py-3 border-b border-gray-100 font-semibold text-gray-700">Materi yang Sudah Diupload</div>
         <table class="w-full text-sm">
             <thead class="bg-gray-50">

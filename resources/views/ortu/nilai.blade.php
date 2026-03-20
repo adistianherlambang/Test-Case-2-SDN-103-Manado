@@ -8,7 +8,7 @@
         <p class="text-sm text-gray-600">Siswa: <strong>{{ $siswa->user->name }}</strong> &bull; {{ $siswa->kelas->nama ?? '-' }}</p>
     </div>
     @forelse($nilais as $mapelNama => $nilaiGroup)
-    <div class="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
+    <div class="bg-white rounded-xl border border-gray-100 shadow-sm overflow-x-auto">
         <div class="px-5 py-3 bg-blue-50 border-b border-blue-100">
             <h3 class="font-semibold text-blue-800">{{ $mapelNama }}</h3>
         </div>
