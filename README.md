@@ -1,59 +1,127 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# SDN 103 Manado - Sistem Informasi Akademik Sekolah Terpadu
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Sistem Informasi Akademik dan Portal E-Learning untuk SDN 103 Manado. Aplikasi ini mengintegrasikan profil sekolah (Landing Page) dengan panel administrasi akademik yang lengkap untuk berbagai aktor di sekolah. Dibangun menggunakan **Laravel 11**, **ReactJS**, dan **Tailwind CSS**.
 
-## About Laravel
+## Fitur Utama
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Sistem ini memiliki 4 role pengguna utama dengan hak akses yang terspesialisasi:
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### 1. 👑 Admin (Manajemen Pusat)
+- **Akademik**: Manajemen data Guru, Siswa, Kelas, Mata Pelajaran, Jadwal Pelajaran, Nilai, dan Presensi.
+- **E-Learning**: Manajemen Materi Pembelajaran dan Tugas.
+- **Konten**: Manajemen Berita/Artikel web, Pengumuman, Pengaduan Masyarakat, dan Kalender Akademik.
+- **Sistem**: Manajemen Akun Pengguna (CRUD semua role).
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### 2. 👨‍🏫 Guru
+- Melihat Jadwal Mengajar personal.
+- Mengelola E-Learning (Membagikan Materi & Tugas untuk kelas yang diajar).
+- Menginput dan memantau Nilai serta Presensi siswa.
 
-## Learning Laravel
+### 3. 👦 Siswa
+- Melihat Jadwal Pelajaran per hari/minggu.
+- Mengakses dan mendownload Materi E-Learning serta mengecek Tugas.
+- Melihat Riwayat Presensi pribadi dan Transkrip Nilai.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### 4. 👨‍👩‍👦 Orang Tua
+- Memantau perkembangan akademik anak (melihat Nilai dan Presensi).
+- Memeriksa Pengumuman resmi dari sekolah.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Teknologi yang Digunakan
+- **Backend**: Laravel 11 (PHP 8.2+)
+- **Frontend Panel (Dashboard)**: Laravel Blade Components + Tailwind CSS
+- **Frontend Landing Page**: ReactJS + Vite + Tailwind CSS
+- **Database**: MySQL / SQLite (Bawaan Laravel)
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+---
 
-## Agentic Development
+## Struktur Direktori Utama (File Tree)
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Berikut adalah ringkasan struktur folder utama dalam project ini yang memisahkan logika backend dan frontend secara modular:
 
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+```text
+sdn-103-manado/
+├── app/
+│   ├── Http/
+│   │   └── Controllers/
+│   │       ├── Admin/         # Controller CRUD untuk panel Admin (Guru, Kelas, Nilai, dll)
+│   │       ├── Api/           # API Controllers untuk request React Frontend
+│   │       ├── Auth/          # Authentication Controllers (Breeze)
+│   │       ├── Guru/          # Controller logika untuk panel Guru
+│   │       ├── Ortu/          # Controller logika untuk panel Orang Tua
+│   │       └── Siswa/         # Controller logika untuk panel Siswa
+│   └── Models/                # Eloquent Models & Relasi (User, Guru, Siswa, Jadwal, dll)
+├── database/
+│   ├── migrations/            # Skema tabel database lengkap
+│   └── seeders/               # Database seeders (untuk data dummy/initial)
+├── public/                    # Public assets (images, uploads, compiled CSS/JS)
+├── resources/
+│   ├── css/                   # Tailwind CSS source files (app.css)
+│   ├── js/                    # React JS source (untuk Landing Page interaktif)
+│   │   ├── components/        # React Components (Navbar, Footer, dll)
+│   │   └── pages/             # React Pages (Beranda, Profil, Berita, dll)
+│   └── views/                 # Laravel Blade Templates (Dashboard UI)
+│       ├── admin/             # View admin panels (Sub-folder: guru, mapel, materi, dll)
+│       ├── auth/              # View halaman login & register
+│       ├── guru/              # View dashboard spesifik Guru
+│       ├── layouts/           # Template layout master (dashboard.blade.php, app.blade.php)
+│       ├── ortu/              # View dashboard spesifik Orang Tua
+│       └── siswa/             # View dashboard spesifik Siswa
+├── routes/
+│   ├── api.php                # API Routes untuk React JS backend connection
+│   └── web.php                # Web Routes lengkap (Middleware role, Dashboard, Landing Page)
+├── .env.example               # Template environment configuration file
+├── composer.json              # Konfigurasi dependensi PHP/Laravel
+├── package.json               # Konfigurasi dependensi Node.js/NPM (React/Tailwind/Vite)
+├── tailwind.config.js         # Konfigurasi utilitas Tailwind CSS
+└── vite.config.js             # Konfigurasi Vite bundler
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+---
 
-## Contributing
+## Cara Instalasi & Menjalankan Project Locally
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Pastikan Anda sudah menginstal **PHP 8.2+**, **Composer**, **Node.js (NPM)**, dan server database seperti MySQL (opsional jika ingin memakai SQLite bawaan Laravel).
 
-## Code of Conduct
+1. **Clone Repository ini**
+   ```bash
+   git clone https://github.com/adistianherlambang/Test-Case-2-SDN-103-Manado.git
+   cd Test-Case-2-SDN-103-Manado/sdn-103-manado
+   ```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+2. **Install dependensi PHP (Composer)**
+   ```bash
+   composer install
+   ```
 
-## Security Vulnerabilities
+3. **Install dependensi Node (NPM) & Build Assets**
+   ```bash
+   npm install
+   npm run build
+   # (atau untuk development frontend: npm run dev)
+   ```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+4. **Konfigurasi Environment Database**
+   Salin file environtment bawaan dan generate APP_KEY Laravel.
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+   *Catatan: Secara default `.env` sudah dikonfigurasi menggunakan SQLite (`DB_CONNECTION=sqlite`). Jika ingin menggunakan MySQL, ubah variabel `DB_*` di dalam file `.env`.*
 
-## License
+5. **Migrasi Database (dan Seeding opsional)**
+   Menjalankan skema database dan membuat file database sqlite secara otomatis (jika ada prompt).
+   ```bash
+   php artisan migrate
+   ```
+   *(Opsional: tambahkan `--seed` jika Anda memiliki seed data awalan yang mengkreasikan admin default, misal: `php artisan migrate --seed`)*
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
-# Test-Case-2-SDN-103-Manado
+6. **Jalankan Server Development**
+   ```bash
+   php artisan serve
+   ```
+   Aplikasi siap diakses!
+   - **Landing Page (React)**: Buka `http://localhost:8000/`
+   - **Dashboard Login**: Buka `http://localhost:8000/login`
+
+---
+*Dikembangkan untuk Test Case Website Sistem Informasi Akademik Sekolah Terpadu SDN 103 Manado.*
