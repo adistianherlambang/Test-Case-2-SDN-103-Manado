@@ -1,0 +1,22 @@
+parameters:
+    level: 5
+    paths:
+        - app
+    excludePaths:
+        - vendor
+        - storage
+        - bootstrap/cache
+        - database/seeders
+        - database/factories
+    checkMissingIterableValueType: false
+    reportUnmatchedIgnoredErrors: false
+    ignoreErrors:
+        # Laravel Query Builder menerima string, false positive dari PHPStan
+        - '#Call to an undefined method Illuminate\\Database\\Eloquent\\Builder#'
+        - '#Parameter .* expects .*, string given#'
+        - '#Cannot call method .* on .* null#'
+        # Facade static calls
+        - '#Access to an undefined property App\\Models\\#'
+        - '#Dynamic call to static method#'
+includes:
+    - vendor/larastan/larastan/extension.neon
